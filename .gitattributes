@@ -1,0 +1,3 @@
+# Test images have to stay byte for byte the same
+tests/images/cover* -text
+tests/test.* -text

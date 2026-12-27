@@ -1,0 +1,19 @@
+/* See md5.c for explanation.  */
+
+#ifndef MD5_H
+#define MD5_H
+
+#include <stdint.h>
+
+typedef struct MD5Context {
+	uint32_t buf[4];
+	uint32_t bits[2];
+	unsigned char in[64];
+} MD5_CTX;
+
+void MD5Init(MD5_CTX *context);
+void MD5Update(MD5_CTX *context, unsigned char const *buf, unsigned len);
+void MD5Final(unsigned char digest[16], MD5_CTX *context);
+void MD5Transform(uint32_t buf[4], const unsigned char in[64]);
+
+#endif /* !MD5_H */

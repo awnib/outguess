@@ -1,0 +1,37 @@
+# autotools
+Makefile
+Makefile.in
+/aclocal.m4
+/ar-lib
+/autom4te.cache/
+/compile
+/config.guess
+/config.h
+/config.h.in
+/config.h.in~
+/config.log
+/config.status
+/config.sub
+/configure
+/configure~
+/depcomp
+/install-sh
+/missing
+/stamp-h*
+/test-driver
+.deps/
+.dirstamp
+
+# build results
+*.o
+*.a
+/src/outguess
+/src/outguess-histogram
+/outguess-*.tar.gz
+
+# test results
+/tests/*.log
+/tests/*.trs
+/tests/og-*
+/tests/outguess-extract
+/tests/seek.tmp/

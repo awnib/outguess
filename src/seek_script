@@ -1,0 +1,49 @@
+#!/bin/sh
+# A very simple script using OutGuess to find an image that yields
+# the best embedding.
+#
+# Usage: seek_script [outguess options]
+# Hides $MESSAGE (default /tmp/fortune) in each JPEG image of the current
+# directory and keeps the result with the fewest changed bits as out.jpg.
+# $OUTGUESS selects the outguess binary.
+
+MESSAGE=${MESSAGE:-/tmp/fortune}
+OUTGUESS=${OUTGUESS:-outguess}
+TMPNAME="out.$$.jpg"
+OUTPUT="out.jpg"
+BEST=0
+WORST=0
+NAME="no name"
+
+if [ ! -f "$MESSAGE" ] ; then
+	echo "The file $MESSAGE does not exist"
+	exit 1
+fi
+
+for name in *.jpg
+do
+	[ -f "$name" ] && [ "$name" != "$OUTPUT" ] || continue
+	printf '%s ' "$name"
+	RESULT=$("$OUTGUESS" -v "$@" -d "$MESSAGE" "$name" "$TMPNAME" 2>&1 |
+	    awk '/Total bits changed/ {print $4}')
+	if [ -z "$RESULT" ] ; then
+		rm -f "$TMPNAME"
+		echo "not possible to embed data"
+		continue
+	else
+		echo "Bits changed $RESULT"
+	fi
+	if [ "$WORST" -eq 0 ] || [ "$RESULT" -gt "$WORST" ] ; then
+		WORST=$RESULT
+	fi
+	if [ "$BEST" -eq 0 ] || [ "$RESULT" -lt "$BEST" ] ; then
+		BEST=$RESULT
+		NAME=$name
+		mv "$TMPNAME" "$OUTPUT"
+		echo "NEW best image: $name"
+	else
+		rm -f "$TMPNAME"
+	fi
+done
+
+echo "Best data object was $NAME with $BEST. Worst result was $WORST."
